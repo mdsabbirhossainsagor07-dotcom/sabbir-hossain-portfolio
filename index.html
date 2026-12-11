@@ -477,6 +477,86 @@
   html.js .rv.in{ filter:blur(0) }
   .rv{ transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease) !important }
 
+  /* ---------- responsive sizing pass: laptop / tablet / phone ---------- */
+  html{scroll-padding-top:84px}
+  /* hamburger button — phones only, shown by the <=700px rules below */
+  .nav-toggle{
+    display:none;width:44px;height:44px;flex:none;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    place-items:center;padding:0;
+  }
+  .nav-toggle .bars{display:grid;gap:5px}
+  .nav-toggle .bars i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
+  nav.open .nav-toggle .bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  nav.open .nav-toggle .bars i:nth-child(2){opacity:0}
+  nav.open .nav-toggle .bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  /* Small laptop (1025–1280px): slightly tighter rhythm, same layout */
+  @media (max-width:1280px){
+    .hero-grid{gap:44px}
+    section{padding:88px 0}
+  }
+  /* Tablet (701–1024px): nav fits one row, hero keeps breathing room,
+     services stay two-up instead of collapsing early */
+  @media (min-width:701px) and (max-width:1024px){
+    .brand{font-size:1rem}
+    .nav-links a{padding:9px 10px;font-size:.9rem}
+    .hero-grid{gap:36px;padding:64px 0 76px}
+    .hero h1{font-size:clamp(2.5rem,5.6vw,3.6rem)}
+    section{padding:80px 0}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .contact-band{padding:48px 40px}
+  }
+  /* Phones & small tablets (<=700px): compact header, right-sized type,
+     full-width thumb-friendly CTAs, no floating button over content */
+  @media (max-width:700px){
+    body{font-size:16px;padding-bottom:88px}
+    .wrap{width:calc(100% - 28px)}
+    /* compact header: one row — brand + menu button; links open as a panel */
+    html{scroll-padding-top:70px}
+    .nav-in{padding:8px 0;gap:2px 6px}
+    .brand{font-size:1rem;min-height:40px}
+    .brand .dot{width:30px;height:30px;border-radius:9px;font-size:.88rem}
+    .nav-toggle{display:grid}
+    .nav-links{display:none}
+    nav.open .nav-links{
+      display:flex;flex-direction:column;align-items:stretch;gap:2px;
+      order:3;width:100%;padding:8px 0 10px;
+    }
+    .nav-links a{font-size:.95rem;padding:12px;min-height:48px;justify-content:flex-start;border-radius:12px}
+    .nav-links a.nav-cta{justify-content:center}
+    .nav-links a:not(.nav-cta)::after{display:none}
+    /* hero sized for a phone screen */
+    .hero-grid{padding:30px 0 44px;gap:26px}
+    .hero-eyebrow{font-size:.72rem;padding:6px 12px;letter-spacing:.11em}
+    .hero h1{font-size:clamp(2.15rem,10.5vw,2.7rem);margin:14px 0 6px}
+    .hero-roles{font-size:1.02rem;line-height:1.45;margin-bottom:12px}
+    .hero-lead{font-size:.98rem;line-height:1.65}
+    .hero-ctas{gap:10px;margin-top:20px}
+    .hero-ctas .btn{flex:1 1 100%;justify-content:center;min-height:50px;padding:12px 18px;font-size:.95rem}
+    .hero-facts{margin-top:22px;padding-top:16px;gap:12px}
+    .hero-visual{max-width:400px;width:100%;margin-inline:auto}
+    /* sections and cards */
+    section{padding:56px 0}
+    .sec-head{margin-bottom:34px}
+    .sec-head h2{font-size:clamp(1.65rem,7vw,2rem)}
+    .sec-head p{font-size:.98rem}
+    .svc,.step{padding:24px 22px}
+    .proj .pb{padding:20px}
+    .expertise{padding:20px 18px 4px}
+    .contact-band{padding:36px 22px;border-radius:24px}
+    .ccard{padding:16px 18px}
+    .ccard b{font-size:1.08rem}
+    /* the fixed hire bar already carries WhatsApp — drop the duplicate
+       floating button so it can never sit on top of the hero CTAs */
+    .wa-float{display:none}
+  }
+  /* Very small phones (<=380px): keep chips and nav inside the screen */
+  @media (max-width:380px){
+    .hero h1{font-size:2rem}
+    .hero-chip{font-size:.78rem;padding:8px 11px;max-width:78%}
+    .btn{font-size:.92rem}
+  }
+
   /* ---------- scroll reveal animation ---------- */
   /* Content is only ever hidden when JS is running (html.js is set by the
      inline script in <head>). Without JS — or if the script is blocked —
@@ -518,7 +598,10 @@
 <nav aria-label="Main">
   <div class="wrap nav-in">
     <a class="brand" href="#top"><span class="dot" aria-hidden="true">S</span>Sabbir&nbsp;Hossain</a>
-    <div class="nav-links">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
@@ -958,6 +1041,31 @@
         btn.addEventListener("mouseleave", function(){ btn.style.transform=""; });
       });
     }
+  })();
+
+  /* Mobile menu — hamburger toggles the nav panel on phones; tapping a
+     link or pressing Escape closes it again */
+  (function(){
+    var toggle = document.getElementById("navToggle");
+    var nav = document.querySelector("nav");
+    if (!toggle || !nav) return;
+    function setOpen(open){
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    toggle.addEventListener("click", function(){
+      setOpen(!nav.classList.contains("open"));
+    });
+    nav.querySelectorAll(".nav-links a").forEach(function(a){
+      a.addEventListener("click", function(){ setOpen(false); });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("resize", function(){
+      if (window.innerWidth > 700) setOpen(false);
+    });
   })();
 
   /* Pointer tilt on project cards — fine pointers (mouse/trackpad) only,
