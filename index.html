@@ -976,6 +976,111 @@
     .ccard b{font-size:1rem}
     .mobile-hire{left:10px;right:10px}
   }
+
+  /* ---------- mobile premium polish v2 ----------
+     Second, deeper phone pass, layered last so it wins on phones:
+     glassier sticky header, glowing hero photo frame, glass fact
+     chips, softer card geometry, balanced Work imagery, slower
+     marquee, compact footer. Nothing applies above 900px — the PC
+     design is untouched. */
+  @media (max-width:700px){
+    /* header: tighter and glassier, clearly floating over content */
+    nav{
+      background:color-mix(in srgb,var(--bg) 82%,transparent);
+      backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+    }
+    nav.scrolled{box-shadow:0 10px 28px rgba(28,20,48,.14)}
+    .nav-in{padding:6px 0}
+    .brand{font-size:.98rem;letter-spacing:-.01em}
+
+    /* hero: stronger gradient name, premium glowing photo frame */
+    .hero h1{font-size:clamp(2.7rem,12.4vw,3.3rem)}
+    .hero-visual{margin-top:20px}
+    .hero-visual::before{width:80%;height:72%;opacity:.95}
+    .hero-visual .frame{
+      border-radius:26px;border-color:rgba(196,181,253,.6);
+      box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 0 5px rgba(196,181,253,.08),
+        0 0 64px rgba(219,39,119,.30),0 0 110px rgba(109,40,217,.25);
+    }
+    .hero-roles{font-size:1.07rem;font-weight:700;letter-spacing:-.005em}
+    .hero-ctas .btn-primary{min-height:56px;font-size:1rem}
+    /* facts become soft glass chips — app-like stat cards */
+    .hero-facts{gap:10px}
+    .hero-facts div{
+      background:rgba(255,255,255,.05);border:1px solid rgba(196,181,253,.22);
+      border-radius:14px;padding:11px 13px;
+    }
+    .hero-facts div:nth-child(3){grid-column:1/-1}
+
+    /* cards: softer corners, calmer spacing across every section */
+    .svc,.step,.proj,.why-item,.expertise,.about-photo{border-radius:22px}
+    .svc-grid{gap:16px}
+    .steps{gap:14px}
+    .proj-grid{gap:18px}
+    .svc{padding:24px 20px}
+    .svc li{font-size:.95rem}
+    .svc li small{font-size:.86rem;line-height:1.5}
+    .step{padding:24px 20px}
+    .step p{font-size:.93rem;line-height:1.62}
+    .topic-list li{padding:13px 2px;font-size:.97rem}
+    .topics .frame{border-radius:22px}
+
+    /* Work cards: image and text in better balance on a phone */
+    .proj .ph img{aspect-ratio:16/10.5}
+    .proj.sathi .ph img{aspect-ratio:16/11.5}
+    .proj.app .ph img{aspect-ratio:4/3.35}
+    .proj .pb{padding:19px 18px 21px;gap:9px}
+    .proj p{font-size:.95rem;line-height:1.62}
+    .tag{font-size:.7rem;padding:4px 9px}
+    .update-badge{font-size:.74rem;padding:6px 11px;line-height:1.4}
+
+    /* Hire band + FAQ: rounder, roomier thumb targets */
+    .contact-band{border-radius:26px;padding:38px 22px 40px}
+    .contact-band h2{font-size:1.58rem}
+    .ccard{border-radius:18px}
+    .faq-item{border-radius:18px}
+    .faq-q{min-height:54px}
+
+    /* marquee: slower and smaller so it reads instead of blurring past */
+    .marquee-track{animation-duration:38s}
+    .mq-set{font-size:.82rem;letter-spacing:.05em}
+
+    /* footer: compact stack, links keep their 48px tap height */
+    footer{padding:28px 0 30px;font-size:.86rem}
+    .foot-in{padding-top:20px;gap:4px}
+
+    /* floating controls: deeper hire-bar shadow, glassy song button */
+    .mobile-hire{padding:7px;box-shadow:0 18px 40px rgba(28,20,48,.22)}
+    .mobile-hire a{min-height:50px}
+    .music-toggle{
+      background:color-mix(in srgb,var(--surface) 92%,transparent);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    }
+    /* gentler, slightly slower reveal so sections settle, not snap */
+    .rv{transition-duration:.65s !important}
+  }
+
+  /* Tablet band tidy (701–900px): same glow language, calmer gaps */
+  @media (min-width:701px) and (max-width:900px){
+    .proj-grid{gap:20px}
+    .steps{gap:16px}
+    .hero-visual .frame{
+      box-shadow:0 30px 64px rgba(0,0,0,.5),0 0 0 5px rgba(196,181,253,.08),
+        0 0 70px rgba(219,39,119,.24);
+    }
+  }
+
+  /* Very small phones (<=380px): final squeeze, nothing overflows */
+  @media (max-width:380px){
+    .hero-facts div{padding:10px 11px}
+    .hero-facts b{font-size:.98rem}
+    .marquee-track{animation-duration:34s}
+    .contact-band{padding:32px 18px 34px}
+    .contact-band h2{font-size:1.44rem}
+    .mobile-hire a{font-size:.9rem}
+    .faq-head h2{font-size:1.34rem}
+    .proj .pb{padding:17px 16px 19px}
+  }
 </style>
 </head>
 <body>
