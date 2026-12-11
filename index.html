@@ -128,7 +128,7 @@
     border:1px solid rgba(196,181,253,.35);border-radius:999px;padding:8px 15px;
   }
   .hero-eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
-  .hero h1{font-size:clamp(2.7rem,6.4vw,4.6rem);font-weight:800;margin:24px 0 8px;letter-spacing:-.03em}
+  .hero h1{font-size:clamp(3.2rem,7.4vw,5.9rem);font-weight:800;margin:24px 0 10px;letter-spacing:-.035em}
   .hero h1 .grad{background:linear-gradient(92deg,#c4b5fd,#f472b6 60%,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero-roles{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:#e9e2ff;margin-bottom:18px}
   .hero-roles span{color:#f472b6}
@@ -441,7 +441,7 @@
   @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
   .hero-visual img{animation:kenburns 16s ease-in-out infinite alternate}
   /* scrolling skills marquee */
-  .marquee{background:linear-gradient(90deg,#6d28d9,#db2777);color:#fff;overflow:hidden;padding:13px 0}
+  .marquee{background:linear-gradient(90deg,#2e1065,#4c1d95);color:#fff;overflow:hidden;padding:13px 0}
   .marquee-track{display:flex;width:max-content;animation:mqMove 26s linear infinite}
   .marquee:hover .marquee-track{animation-play-state:paused}
   .mq-set{
@@ -488,11 +488,30 @@
   .role-rotator{ display:inline-block; min-width:11ch; color:#f472b6; position:relative }
   .role-rotator.is-changing{ opacity:0; transform:translateY(6px) }
   .role-rotator{ transition:opacity .35s var(--ease),transform .35s var(--ease) }
-  /* scroll cue */
-  .scroll-cue{ display:inline-flex; align-items:center; gap:10px; margin-top:28px; color:var(--hero-soft); font-size:.84rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; text-decoration:none }
-  .scroll-cue .mouse{ width:22px; height:36px; border:1.5px solid rgba(196,181,253,.55); border-radius:999px; display:grid; justify-items:center; padding-top:7px }
-  .scroll-cue .mouse::after{ content:""; width:4px; height:7px; border-radius:999px; background:#f472b6; animation:cueDrop 1.8s ease-in-out infinite }
-  @keyframes cueDrop{ 0%{transform:translateY(0);opacity:1} 70%{transform:translateY(10px);opacity:0} 100%{opacity:0} }
+  /* hero headline — masked line reveal on load */
+  .lm{ display:block; overflow:hidden; padding-bottom:.09em; margin-bottom:-.09em }
+  .lm-in{ display:inline-block; animation:lineUp .95s cubic-bezier(.22,1,.36,1) .12s both; will-change:transform }
+  @keyframes lineUp{ from{ transform:translateY(112%) } to{ transform:translateY(0) } }
+  /* page transitions — View Transitions API (router opts in via html.vt);
+     header and footer are named so they stay put while content morphs */
+  nav{ view-transition-name:site-nav }
+  footer{ view-transition-name:site-footer }
+  ::view-transition-old(root){ animation:vtOut .18s ease-in both }
+  ::view-transition-new(root){ animation:vtIn .34s cubic-bezier(.22,1,.36,1) both }
+  ::view-transition-old(site-nav),::view-transition-new(site-nav),
+  ::view-transition-old(site-footer),::view-transition-new(site-footer){ animation:none }
+  @keyframes vtOut{ to{ opacity:0; transform:translateY(-12px) } }
+  @keyframes vtIn{ from{ opacity:0; transform:translateY(16px) } to{ opacity:1; transform:translateY(0) } }
+  html.routed.vt [data-view].active{ animation:none }
+  /* card spotlight that follows the pointer (JS sets --mx/--my) */
+  .proj,.step{ --mx:50%; --my:50% }
+  .step{ position:relative }
+  .proj::before,.step::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:radial-gradient(260px circle at var(--mx) var(--my),rgba(109,40,217,.13),transparent 65%);
+    opacity:0; transition:opacity .35s ease;
+  }
+  .proj:hover::before,.step:hover::before{ opacity:1 }
   /* expertise bars */
   .expertise{ margin-top:34px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 26px 8px; box-shadow:var(--shadow-sm) }
   .expertise h3{ font-size:1.05rem; margin-bottom:18px; letter-spacing:-.01em }
@@ -581,7 +600,6 @@
     .wa-float{ bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) }
     body{ padding-bottom:76px }
     /* compact hero on phones so the CTAs sit clear of the bottom bar */
-    .scroll-cue{ display:none }
     .hero-grid{ padding:36px 0 48px; gap:28px }
     .hero h1{ margin:16px 0 6px }
     .hero-ctas{ margin-top:20px }
@@ -621,7 +639,7 @@
     .brand{font-size:1rem}
     .nav-links a{padding:9px 10px;font-size:.9rem}
     .hero-grid{gap:36px;padding:64px 0 76px}
-    .hero h1{font-size:clamp(2.5rem,5.6vw,3.6rem)}
+    .hero h1{font-size:clamp(2.9rem,6vw,4.3rem)}
     section{padding:80px 0}
     .svc-grid{grid-template-columns:1fr 1fr}
     .contact-band{padding:48px 40px}
@@ -637,18 +655,48 @@
     .brand{font-size:1rem;min-height:40px}
     .brand .dot{width:30px;height:30px;border-radius:9px;font-size:.88rem}
     .nav-toggle{display:grid}
+    .nav-in{position:relative;z-index:3}
+    /* menu panel: drops from the header as a floating card — numbered
+       oversized links rise in, staggered. (Not position:fixed: the nav's
+       backdrop-filter would trap a fixed panel inside the header box.)
+       Closed = display:none, so the links take no layout space at all. */
     .nav-links{display:none}
     nav.open .nav-links{
-      display:flex;flex-direction:column;align-items:stretch;gap:2px;
-      order:3;width:100%;padding:8px 0 10px;
+      display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:2;
+      flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px;
+      padding:16px 16px 20px;counter-reset:navnum;
+      background:radial-gradient(520px 320px at 88% -40px,rgba(219,39,119,.16),transparent 62%),var(--bg);
+      border:1px solid var(--line);border-radius:20px;
+      box-shadow:0 28px 44px rgba(28,20,48,.22);
+      max-height:calc(100svh - 76px);overflow-y:auto;
+      animation:menuPanel .32s cubic-bezier(.22,1,.36,1) both;
     }
-    .nav-links a{font-size:.95rem;padding:12px;min-height:48px;justify-content:flex-start;border-radius:12px}
-    .nav-links a.nav-cta{justify-content:center}
+    @keyframes menuPanel{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .nav-links a{
+      font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;font-weight:700;color:var(--ink);
+      padding:10px 8px;min-height:56px;justify-content:flex-start;border-radius:12px;gap:16px;align-items:baseline;
+    }
+    .nav-links a::before{
+      counter-increment:navnum;content:"0" counter(navnum);
+      font-family:"Manrope",sans-serif;font-size:.78rem;font-weight:800;color:var(--pink);letter-spacing:.08em;
+    }
+    nav.open .nav-links a{animation:menuIn .5s cubic-bezier(.22,1,.36,1) both}
+    nav.open .nav-links a:nth-child(2){animation-delay:.05s}
+    nav.open .nav-links a:nth-child(3){animation-delay:.10s}
+    nav.open .nav-links a:nth-child(4){animation-delay:.15s}
+    nav.open .nav-links a:nth-child(5){animation-delay:.20s}
+    nav.open .nav-links a:nth-child(6){animation-delay:.25s}
+    nav.open .nav-links a:nth-child(7){animation-delay:.30s}
+    @keyframes menuIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .nav-links a.nav-cta{
+      justify-content:center;margin-top:16px;font-family:"Manrope",sans-serif;font-size:1rem;min-height:54px;border-radius:999px;align-items:center;
+    }
+    .nav-links a.nav-cta::before{content:none}
     .nav-links a:not(.nav-cta)::after{display:none}
     /* hero sized for a phone screen */
     .hero-grid{padding:30px 0 44px;gap:26px}
     .hero-eyebrow{font-size:.72rem;padding:6px 12px;letter-spacing:.11em}
-    .hero h1{font-size:clamp(2.15rem,10.5vw,2.7rem);margin:14px 0 6px}
+    .hero h1{font-size:clamp(2.7rem,11.5vw,3.3rem);margin:14px 0 6px}
     .hero-roles{font-size:1.02rem;line-height:1.45;margin-bottom:12px}
     .hero-lead{font-size:.98rem;line-height:1.65}
     .hero-ctas{gap:10px;margin-top:20px}
@@ -672,7 +720,7 @@
   }
   /* Very small phones (<=380px): keep chips and nav inside the screen */
   @media (max-width:380px){
-    .hero h1{font-size:2rem}
+    .hero h1{font-size:2.45rem}
     .hero-chip{font-size:.78rem;padding:8px 11px;max-width:78%}
     .btn{font-size:.92rem}
   }
@@ -718,10 +766,14 @@
     html.js .sec-num::after{transform:none !important;transition:none !important}
     .btn-primary::after,.btn-dark::after,.btn-wa::after{display:none}
     .topic-list li{transition:none !important}
-    .scroll-cue .mouse::after,.bar-fill{animation:none !important;transition:none !important}
+    .bar-fill{animation:none !important;transition:none !important}
     html.js .rv{filter:none !important}
     .role-rotator{transition:none !important}
     .proj::after{display:none}
+    .lm-in{animation:none !important}
+    .nav-links{transition:none !important}
+    nav.open .nav-links,nav.open .nav-links a{animation:none !important}
+    ::view-transition-old(root),::view-transition-new(root){animation:none !important}
     .to-top{transition:none !important}
   }
 </style>
@@ -740,7 +792,6 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
-      <a href="#techlab">Sagor Tech Lab</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Hire Me</a>
@@ -752,10 +803,9 @@
   <div class="wrap hero-grid">
     <div>
       <span class="hero-eyebrow rv in"><span class="pulse" aria-hidden="true"></span>Available for new projects</span>
-      <h1 class="rv in rv-d1">Sabbir <span class="grad">Hossain</span></h1>
+      <h1 class="rv in rv-d1"><span class="lm"><span class="lm-in">Sabbir <span class="grad">Hossain</span></span></span></h1>
       <p class="hero-roles rv in rv-d2">Graphic Designer <span>×</span> Digital Marketer <span>×</span> AI Creator — <span class="role-rotator" id="roleRotator" aria-live="polite">Design that stops the scroll</span></p>
       <p class="hero-lead rv in rv-d2">I design scroll-stopping visuals, grow Facebook pages, and build AI experiences in Bangla — from Barisal, Bangladesh, for audiences everywhere. One person for design, marketing and content, so your brand stays consistent everywhere.</p>
-      <a class="scroll-cue rv in rv-d3" href="#about" aria-label="Scroll down to About section"><span class="mouse" aria-hidden="true"></span> Scroll to explore</a>
       <div class="hero-ctas rv in rv-d3">
         <a class="btn btn-primary" href="#work">See My Work
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -945,10 +995,10 @@
   </section>
 
   <!-- TECH LAB TOPICS -->
-  <section id="techlab" class="alt" data-view="techlab">
+  <section id="techlab" class="alt" data-view="work">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-num">04 — Sagor Tech Lab</div>
+        <div class="sec-num">Sagor Tech Lab</div>
         <h2>Tech, explained simply — in Bangla</h2>
       </div>
       <div class="topics">
@@ -974,7 +1024,7 @@
   <section id="process" data-view="process">
     <div class="wrap">
       <div class="sec-head rv">
-        <div class="sec-num">05 — Process</div>
+        <div class="sec-num">04 — Process</div>
         <h2>How we'll work together</h2>
         <p>Simple and clear — you always know what happens next.</p>
       </div>
@@ -1020,7 +1070,7 @@
       </div>
       <div class="faq" id="faq">
         <div class="faq-head">
-          <div class="sec-num">06 — FAQ</div>
+          <div class="sec-num">05 — FAQ</div>
           <h2>Questions people ask me</h2>
           <p>Quick answers before you message — anything else, just ask me on WhatsApp or Facebook.</p>
         </div>
@@ -1203,8 +1253,9 @@
     var start = null;
     function tick(ts){
       if (!start) start = ts;
-      var p = Math.min((ts - start) / 900, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      var p = Math.min((ts - start) / 1500, 1);
+      var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      el.textContent = Math.round(target * eased);
       if (p < 1) window.requestAnimationFrame(tick);
     }
     window.requestAnimationFrame(tick);
@@ -1280,7 +1331,7 @@
     }
     /* magnetic feel for primary CTAs on mouse devices */
     if(!reduce && window.matchMedia("(pointer: fine)").matches){
-      document.querySelectorAll(".btn-primary").forEach(function(btn){
+      document.querySelectorAll(".btn-primary, .nav-cta").forEach(function(btn){
         btn.addEventListener("mousemove", function(ev){
           var r=btn.getBoundingClientRect();
           var x=(ev.clientX-r.left-r.width/2)/18, y=(ev.clientY-r.top-r.height/2)/10;
@@ -1322,6 +1373,8 @@
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      /* lock page scroll while the full-screen menu is open */
+      document.body.style.overflow = open ? "hidden" : "";
     }
     toggle.addEventListener("click", function(){
       setOpen(!nav.classList.contains("open"));
@@ -1343,11 +1396,19 @@
     document.querySelectorAll(".proj").forEach(function(card){
       card.addEventListener("mousemove", function(ev){
         var r = card.getBoundingClientRect();
-        var rx = ((ev.clientY - r.top) / r.height - .5) * -7;
-        var ry = ((ev.clientX - r.left) / r.width - .5) * 7;
+        var rx = ((ev.clientY - r.top) / r.height - .5) * -5;
+        var ry = ((ev.clientX - r.left) / r.width - .5) * 5;
         card.style.transform = "translateY(-6px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
       });
       card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+    });
+    /* spotlight follows the pointer across project and process cards */
+    document.querySelectorAll(".proj, .step").forEach(function(card){
+      card.addEventListener("pointermove", function(ev){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (((ev.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (((ev.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+      });
     });
   }
 })();
@@ -1363,7 +1424,7 @@
   var map = {
     "": "home", "#": "home", "#top": "home", "#home": "home",
     "#about": "about", "#services": "services", "#work": "work",
-    "#techlab": "techlab", "#process": "process",
+    "#techlab": "work", "#process": "process",
     "#contact": "contact", "#hire": "contact", "#faq": "contact"
   };
   function pageFor(hash){
@@ -1379,8 +1440,14 @@
     window.scrollTo(0, 0);
   }
   var current = null;
-  function show(name){
-    if (name === current) { scrollTopOrFaq(); return; }
+  /* View Transitions API when available and motion is allowed: the old
+     view fades/slides out while the new one rises in, and the header and
+     footer (named elements) stay put. Otherwise the CSS viewIn
+     animation on the incoming view is the fallback. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var useVT = !reduceMotion && typeof document.startViewTransition === "function";
+  if (useVT) document.documentElement.classList.add("vt");
+  function applyShow(name){
     current = name;
     views.forEach(function(v){
       v.classList.toggle("active", v.getAttribute("data-view") === name);
@@ -1403,8 +1470,16 @@
       }, 90);
     }
   }
+  function show(name){
+    if (name === current) { scrollTopOrFaq(); return; }
+    if (useVT) {
+      document.startViewTransition(function(){ applyShow(name); });
+    } else {
+      applyShow(name);
+    }
+  }
   window.addEventListener("hashchange", function(){ show(pageFor(window.location.hash)); });
-  show(pageFor(window.location.hash));
+  applyShow(pageFor(window.location.hash));
 })();
 </script>
 </body>
