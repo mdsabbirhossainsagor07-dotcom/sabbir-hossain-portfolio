@@ -225,15 +225,20 @@
   .about-photo{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:28px}
   .about-photo img{transition:transform .8s ease}
   .about-photo:hover img{transform:scale(1.04)}
-  .about-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 32%}
+  .about-photo img{width:100%;aspect-ratio:20/17;object-fit:cover;object-position:center 32%}
   /* About — new portrait (maroon panjabi) in a hero-matching gradient frame */
   .about-photo-new{
     position:relative;border:none;padding:5px;
     background:linear-gradient(140deg,var(--violet),var(--pink));
     box-shadow:0 30px 60px rgba(76,29,149,.28),0 0 60px rgba(219,39,119,.18);
+    /* the FRAME owns the shape (integer ratio); the img is absolutely
+       filled into it below, so the photo can never balloon to its
+       intrinsic height and swallow the page */
+    aspect-ratio:40/43;
   }
   .about-photo-new img{
-    aspect-ratio:4/4.3;object-position:center 16%;border-radius:21px;
+    position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);
+    aspect-ratio:auto;object-fit:cover;object-position:center 16%;border-radius:21px;
     animation:kenburns 18s ease-in-out infinite alternate;
   }
   .about-photo-new:hover img{transform:scale(1.03)}
@@ -251,7 +256,9 @@
     .about-photo-cap .cap-dot{animation:none !important}
   }
   @media (max-width:700px){
-    .about-photo-new img{aspect-ratio:4/4.05}
+    /* phones: a wide, face-first crop — never the giant tall portrait */
+    .about-photo-new{aspect-ratio:10/9}
+    .about-photo-new img{object-position:center 14%}
     .about-photo-cap{left:12px;bottom:12px;font-size:.78rem;padding:7px 11px}
   }
   .about-grid .big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.3rem,2.6vw,1.6rem);font-weight:600;line-height:1.4}
@@ -311,7 +318,7 @@
   .proj.sathi .ph img{aspect-ratio:16/11;object-position:center 22%}
   /* phone app screenshot cards — tall screenshots, top of the app shown */
   .proj.app .ph{background:#0b0b10}
-  .proj.app .ph img{aspect-ratio:4/3.1;object-position:top center}
+  .proj.app .ph img{aspect-ratio:40/31;object-position:top center}
   .proj.app:hover .ph img{transform:scale(1.03)}
   /* update status badge on the two newest app cards */
   .update-badge{
@@ -918,7 +925,7 @@
      the CTAs a full screen down. */
   @media (min-width:701px) and (max-width:900px){
     .hero-visual{max-width:430px;width:100%;margin-inline:auto}
-    .hero-visual img{aspect-ratio:4/3.5;object-position:50% 30%}
+    .hero-visual img{aspect-ratio:8/7;object-position:50% 30%}
   }
 
   @media (max-width:700px){
@@ -932,7 +939,7 @@
     .hero h1{order:2;font-size:clamp(2.55rem,11.5vw,3.15rem);margin:14px 0 0;line-height:1}
     .hero-visual{order:3;width:100%;max-width:none;margin:18px 0 0}
     .hero-visual .frame{border-radius:24px}
-    .hero-visual img{aspect-ratio:4/3.1;object-position:50% 30%}
+    .hero-visual img{aspect-ratio:40/31;object-position:50% 30%}
     .hero-visual::after{width:104px;height:104px;inset:auto auto -14px -10px}
     .hero-roles{order:4;margin:18px 0 0;font-size:1.04rem;line-height:1.5}
     .hero-lead{order:5;margin-top:10px;font-size:.97rem;line-height:1.66}
@@ -999,7 +1006,7 @@
      the screen with room to breathe */
   @media (max-width:380px){
     .hero h1{font-size:2.35rem}
-    .hero-visual img{aspect-ratio:4/3.4}
+    .hero-visual img{aspect-ratio:20/17}
     .hero-ctas .btn-ghost,.hero-ctas .btn-wa{font-size:.86rem;padding:11px 6px}
     .hero-facts{gap:12px 14px}
     .sec-head h2{font-size:1.48rem}
@@ -1056,9 +1063,9 @@
     .topics .frame{border-radius:22px}
 
     /* Work cards: image and text in better balance on a phone */
-    .proj .ph img{aspect-ratio:16/10.5}
-    .proj.sathi .ph img{aspect-ratio:16/11.5}
-    .proj.app .ph img{aspect-ratio:4/3.35}
+    .proj .ph img{aspect-ratio:32/21}
+    .proj.sathi .ph img{aspect-ratio:32/23}
+    .proj.app .ph img{aspect-ratio:80/67}
     .proj .pb{padding:19px 18px 21px;gap:9px}
     .proj p{font-size:.95rem;line-height:1.62}
     .tag{font-size:.7rem;padding:4px 9px}
@@ -1132,6 +1139,14 @@
   }
   html[lang="bn"] .about-copy p{line-height:1.95}
   html[lang="bn"] .about-grid .big{line-height:1.7}
+  /* Bengali headings: Hind Siliguri's vowel signs rise well above the
+     Latin ascender line, so the tight display line-heights (1.08–1.14)
+     slice the tops off the glyphs. Give Bangla headings real air. */
+  html[lang="bn"] h1{line-height:1.32}
+  html[lang="bn"] h2{line-height:1.5;padding-top:.08em}
+  html[lang="bn"] h3{line-height:1.45}
+  html[lang="bn"] .hero-roles{line-height:1.6}
+  html[lang="bn"] .ccard b{line-height:1.4}
 
   /* ---------- home highlights (extra Home content) ---------- */
   .hl-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
@@ -1168,6 +1183,53 @@
     .mobile-hire a{font-size:.9rem}
     .faq-head h2{font-size:1.34rem}
     .proj .pb{padding:17px 16px 19px}
+  }
+
+  /* ---------- FINAL mobile fix (user screenshot, Dec 2026) ----------
+     Layered LAST so it wins over every earlier phone rule. The About
+     page had rendered as a squeezed desktop two-column layout with a
+     giant tall photo on phones; the header had shown every nav link
+     crowded into one row. Below 700px the layout is now FORCED to a
+     single readable column and the header carries only brand +
+     language toggle + hamburger. Desktop (>700px) is untouched. */
+  @media (max-width:700px){
+    /* header: one nowrap row — brand, বাংলা/EN toggle, hamburger.
+       Nav links live only inside the hamburger panel; the Hire CTA
+       sits at the bottom of that panel, never crowding the bar. */
+    .nav-in{flex-wrap:nowrap;gap:2px 8px}
+    .brand{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
+    .lang-toggle{flex:none}
+    .nav-toggle{flex:none}
+    .nav-links{display:none}
+    nav.open .nav-links{display:flex}
+    /* About: heading (in .sec-head, full width above the grid), then
+       photo, then the intro line, then the copy, expertise bars and
+       why-cards — each full width, in that order */
+    .about-grid{display:flex;flex-direction:column;gap:24px}
+    .about-grid>*{width:100%;min-width:0}
+    .about-photo-new{width:100%;margin-bottom:20px}
+    .about-copy,.expertise,.why-strip{width:100%;min-width:0}
+    /* every other two-column layout stacks the same way */
+    .hl-grid,.topics{display:flex;flex-direction:column;gap:26px}
+    .hl-grid>*,.topics>*{width:100%;min-width:0}
+    .svc-grid,.steps,.proj-grid,.contact-cards,.next-steps{grid-template-columns:minmax(0,1fr)}
+    /* the fixed Hire/WhatsApp bar stays out of the way until the
+       visitor scrolls past the hero, so it can never cover the hero
+       buttons in the first screen (JS toggles .show; without JS the
+       bar is simply always visible, as before). display:none while
+       hidden — the same pattern as the mobile nav links — so the
+       hidden bar is fully out of the layout, not a ghost overlay. */
+    html.js .mobile-hire{display:none}
+    html.js .mobile-hire.show{display:flex;animation:mhIn .32s cubic-bezier(.22,.9,.28,1) both}
+    @keyframes mhIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+  @media (max-width:380px){
+    .stat-grid{grid-template-columns:minmax(0,1fr)}
+    .brand{font-size:.93rem}
+    .about-photo-new{aspect-ratio:1/1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html.js .mobile-hire.show{animation:none !important}
   }
 </style>
 </head>
@@ -1708,12 +1770,24 @@
   var bar = document.getElementById("progress");
   var navEl = document.querySelector("nav");
   var frame = document.getElementById("heroFrame");
+  /* Mobile hire bar: hidden while the Home hero is on screen (so it can
+     never sit on top of the hero buttons), shown once the visitor
+     scrolls past the hero — and always shown on every other page. */
+  var mhBar = document.getElementById("mobileHire");
+  function updateMhBar(){
+    if (!mhBar) return;
+    var h = window.location.hash || "";
+    var isHome = (h === "" || h === "#" || h === "#top" || h === "#home");
+    mhBar.classList.toggle("show", !isHome || (window.scrollY || 0) > 420);
+  }
+  window.addEventListener("hashchange", updateMhBar);
   var ticking = false;
   function onScroll(){
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var y = window.scrollY || 0;
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (navEl) navEl.classList.toggle("scrolled", y > 12);
+    updateMhBar();
     /* gentle parallax on the hero artwork */
     if (frame && !reduce && y < window.innerHeight) {
       frame.style.transform = "translateY(" + (y * 0.06) + "px)";
