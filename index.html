@@ -414,6 +414,69 @@
   html.js .sec-num::after{transform:scaleX(0);transform-origin:left;transition:transform .9s ease .25s}
   html.js .sec-head.in .sec-num::after{transform:scaleX(1)}
 
+  /* ---------- v8 polish: hierarchy, storytelling, micro-interactions ---------- */
+  :root{ --ease:cubic-bezier(.22,.9,.28,1); --ease-bounce:cubic-bezier(.34,1.4,.64,1) }
+  /* finer type scale + rhythm */
+  .sec-head h2{ line-height:1.08 }
+  .hero h1{ line-height:.95 }
+  .hero-lead{ line-height:1.75 }
+  /* rotating role line */
+  .role-rotator{ display:inline-block; min-width:11ch; color:#f472b6; position:relative }
+  .role-rotator.is-changing{ opacity:0; transform:translateY(6px) }
+  .role-rotator{ transition:opacity .35s var(--ease),transform .35s var(--ease) }
+  /* scroll cue */
+  .scroll-cue{ display:inline-flex; align-items:center; gap:10px; margin-top:28px; color:var(--hero-soft); font-size:.84rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; text-decoration:none }
+  .scroll-cue .mouse{ width:22px; height:36px; border:1.5px solid rgba(196,181,253,.55); border-radius:999px; display:grid; justify-items:center; padding-top:7px }
+  .scroll-cue .mouse::after{ content:""; width:4px; height:7px; border-radius:999px; background:#f472b6; animation:cueDrop 1.8s ease-in-out infinite }
+  @keyframes cueDrop{ 0%{transform:translateY(0);opacity:1} 70%{transform:translateY(10px);opacity:0} 100%{opacity:0} }
+  /* expertise bars */
+  .expertise{ margin-top:34px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 26px 8px; box-shadow:var(--shadow-sm) }
+  .expertise h3{ font-size:1.05rem; margin-bottom:18px; letter-spacing:-.01em }
+  .bar-row{ margin-bottom:18px }
+  .bar-head{ display:flex; justify-content:space-between; gap:12px; font-size:.92rem; font-weight:700; margin-bottom:8px }
+  .bar-head span:last-child{ color:var(--violet-ink); font-family:"Bricolage Grotesque",sans-serif }
+  .bar-track{ height:8px; background:var(--surface-2); border-radius:999px; overflow:hidden }
+  .bar-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,var(--violet),var(--pink)); transition:width 1.15s var(--ease) }
+  .expertise.in .bar-fill{ width:var(--w) }
+  /* why strip */
+  .why-strip{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:22px }
+  .why-item{ display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:var(--shadow-sm) }
+  .why-item b{ display:block; font-size:.98rem; line-height:1.3 }
+  .why-item p{ color:var(--ink-soft); font-size:.92rem; line-height:1.55; margin-top:3px }
+  .why-ic{ width:38px; height:38px; flex:none; border-radius:11px; display:grid; place-items:center; background:var(--violet-soft); color:var(--violet-ink) }
+  /* nav active */
+  .nav-links a.active{ background:var(--violet-soft); color:var(--violet-ink) }
+  /* richer card shine + lift */
+  .proj,.svc,.step{ transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s ease }
+  .proj::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%); transform:translateX(-110%); transition:transform .8s var(--ease) }
+  .proj{ position:relative }
+  .proj:hover::after{ transform:translateX(110%) }
+  /* mobile hire bar */
+  .mobile-hire{ display:none }
+  @media(max-width:700px){
+    .mobile-hire{ display:flex; gap:10px; position:fixed; left:12px; right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); z-index:56; background:color-mix(in srgb,var(--surface) 92%,transparent); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:999px; padding:8px; box-shadow:0 16px 36px rgba(28,20,48,.18) }
+    .mobile-hire a{ flex:1; text-align:center; text-decoration:none; font-weight:800; font-size:.95rem; padding:12px 10px; border-radius:999px; min-height:48px; display:flex; align-items:center; justify-content:center }
+    .mobile-hire .mh-wa{ background:#1faa55; color:#fff }
+    .mobile-hire .mh-hire{ background:var(--violet); color:#fff }
+    .wa-float{ bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) }
+    body{ padding-bottom:76px }
+    /* compact hero on phones so the CTAs sit clear of the bottom bar */
+    .scroll-cue{ display:none }
+    .hero-grid{ padding:36px 0 48px; gap:28px }
+    .hero h1{ margin:16px 0 6px }
+    .hero-ctas{ margin-top:20px }
+    .hero-facts{ margin-top:24px; padding-top:16px }
+  }
+  /* section divider line that draws in */
+  .divider{ height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent); margin:0 auto; width:min(1160px,100% - 40px) }
+  /* hero photo premium frame */
+  .hero-visual .frame{ border-radius:30px }
+  .hero-visual .frame::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); border-radius:inherit; pointer-events:none }
+  /* smoother reveal with slight blur */
+  html.js .rv{ filter:blur(6px) }
+  html.js .rv.in{ filter:blur(0) }
+  .rv{ transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease) !important }
+
   /* ---------- scroll reveal animation ---------- */
   /* Content is only ever hidden when JS is running (html.js is set by the
      inline script in <head>). Without JS — or if the script is blocked —
@@ -441,6 +504,11 @@
     html.js .sec-num::after{transform:none !important;transition:none !important}
     .btn-primary::after,.btn-dark::after,.btn-wa::after{display:none}
     .topic-list li{transition:none !important}
+    .scroll-cue .mouse::after,.bar-fill{animation:none !important;transition:none !important}
+    html.js .rv{filter:none !important}
+    .role-rotator{transition:none !important}
+    .proj::after{display:none}
+    .to-top{transition:none !important}
   }
 </style>
 </head>
@@ -466,8 +534,9 @@
     <div>
       <span class="hero-eyebrow rv in"><span class="pulse" aria-hidden="true"></span>Available for new projects</span>
       <h1 class="rv in rv-d1">Sabbir <span class="grad">Hossain</span></h1>
-      <p class="hero-roles rv in rv-d2">Graphic Designer <span>×</span> Digital Marketer <span>×</span> AI Creator</p>
-      <p class="hero-lead rv in rv-d2">I design scroll-stopping visuals, grow Facebook pages, and build AI experiences in Bangla — from Barisal, Bangladesh, for audiences everywhere.</p>
+      <p class="hero-roles rv in rv-d2">Graphic Designer <span>×</span> Digital Marketer <span>×</span> AI Creator — <span class="role-rotator" id="roleRotator" aria-live="polite">Design that stops the scroll</span></p>
+      <p class="hero-lead rv in rv-d2">I design scroll-stopping visuals, grow Facebook pages, and build AI experiences in Bangla — from Barisal, Bangladesh, for audiences everywhere. One person for design, marketing and content, so your brand stays consistent everywhere.</p>
+      <a class="scroll-cue rv in rv-d3" href="#about" aria-label="Scroll down to About section"><span class="mouse" aria-hidden="true"></span> Scroll to explore</a>
       <div class="hero-ctas rv in rv-d3">
         <a class="btn btn-primary" href="#work">See My Work
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -530,6 +599,18 @@
           <p>I run two Facebook pages of my own — <strong>Sagor Tech Lab</strong>, where I explain phones, apps and AI in simple Bangla, and <strong>Sagor Toon Studio</strong>, my cartoon and animation page. Running my own pages taught me what actually makes people stop, watch and follow.</p>
           <p>Alongside content, I'm building <strong>Sathi AI</strong> — a Bangla-speaking AI companion with a human-like female voice, memory, and a glowing animated character. It's my way of bringing AI closer to everyday people in Bangladesh.</p>
           <p>When you work with me, you get the designer, the marketer and the content creator in one person — no hand-offs, no confusion.</p>
+          <div class="expertise rv" id="expertise">
+            <h3>Core expertise</h3>
+            <div class="bar-row"><div class="bar-head"><span>Graphic Design &amp; Thumbnails</span><span>Expert</span></div><div class="bar-track"><div class="bar-fill" style="--w:94%"></div></div></div>
+            <div class="bar-row"><div class="bar-head"><span>Facebook Page Growth</span><span>Expert</span></div><div class="bar-track"><div class="bar-fill" style="--w:92%"></div></div></div>
+            <div class="bar-row"><div class="bar-head"><span>Content Marketing &amp; Reels</span><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" style="--w:90%"></div></div></div>
+            <div class="bar-row"><div class="bar-head"><span>AI Content Creation</span><span>Advanced</span></div><div class="bar-track"><div class="bar-fill" style="--w:88%"></div></div></div>
+          </div>
+          <div class="why-strip">
+            <div class="why-item"><span class="why-ic" aria-hidden="true">✓</span><div><b>Preview before publish</b><p>You see and approve every design before it goes live.</p></div></div>
+            <div class="why-item"><span class="why-ic" aria-hidden="true">◐</span><div><b>Bangla + English</b><p>Copy and visuals that feel local, yet look global.</p></div></div>
+            <div class="why-item"><span class="why-ic" aria-hidden="true">↗</span><div><b>Built to grow</b><p>Every post is planned to earn reach, saves and follows.</p></div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -714,6 +795,10 @@
   </div>
 </footer>
 
+<div class="mobile-hire" id="mobileHire" aria-label="Quick contact">
+  <a class="mh-hire" href="#contact">Hire Me</a>
+  <a class="mh-wa" href="https://wa.me/8801917839580" target="_blank" rel="noopener">WhatsApp</a>
+</div>
 <a class="wa-float" href="https://wa.me/8801917839580" target="_blank" rel="noopener" aria-label="Chat with Sabbir Hossain on WhatsApp — 01917839580">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.55-.12-.79.18-.24.3-.98 1.2-1.18 1.57-.2.37-.04.86.12 1.21.16.35 1.15 1.87 2.4 2.68 1.25.81 1.67.87 2.24.7.57-.17 1.65-.66 1.83-1.27.18-.61.18-1.1.13-1.21-.05-.11-.19-.18-.4-.3zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.48 0 9.93-4.46 9.93-9.94C21.99 6.45 17.52 2 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg>
 </a>
@@ -830,6 +915,50 @@
   } else {
     counters.forEach(runCounter);
   }
+
+  /* --- v8: rotating hero line --- */
+  (function(){
+    var el = document.getElementById("roleRotator");
+    if(!el || reduce) return;
+    var lines = ["Design that stops the scroll","Pages that keep growing","AI in simple Bangla","Reels people actually watch"];
+    var i = 0;
+    setInterval(function(){
+      el.classList.add("is-changing");
+      setTimeout(function(){ i=(i+1)%lines.length; el.textContent=lines[i]; el.classList.remove("is-changing"); }, 360);
+    }, 3200);
+  })();
+  /* --- v8: expertise bars + nav active + back-to-top --- */
+  (function(){
+    var exp = document.getElementById("expertise");
+    if(exp && "IntersectionObserver" in window && !reduce){
+      var eo = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ exp.classList.add("in"); eo.disconnect(); } }); }, {threshold:.35});
+      eo.observe(exp);
+    } else if(exp){ exp.classList.add("in"); }
+    /* mobile hire bar is always visible on phones (see CSS) */
+    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+    var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+    if("IntersectionObserver" in window && secs.length){
+      var no = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){
+            links.forEach(function(a){ a.classList.toggle("active", a.getAttribute("href")==="#"+e.target.id); });
+          }
+        });
+      }, {rootMargin:"-40% 0px -55% 0px"});
+      secs.forEach(function(s){ no.observe(s); });
+    }
+    /* magnetic feel for primary CTAs on mouse devices */
+    if(!reduce && window.matchMedia("(pointer: fine)").matches){
+      document.querySelectorAll(".btn-primary").forEach(function(btn){
+        btn.addEventListener("mousemove", function(ev){
+          var r=btn.getBoundingClientRect();
+          var x=(ev.clientX-r.left-r.width/2)/18, y=(ev.clientY-r.top-r.height/2)/10;
+          btn.style.transform="translate("+x.toFixed(1)+"px,"+(y-2).toFixed(1)+"px)";
+        });
+        btn.addEventListener("mouseleave", function(){ btn.style.transform=""; });
+      });
+    }
+  })();
 
   /* Pointer tilt on project cards — fine pointers (mouse/trackpad) only,
      so touch scrolling on phones and tablets is never disturbed */
