@@ -875,6 +875,107 @@
     ::view-transition-old(root),::view-transition-new(root){animation:none !important}
     .to-top{transition:none !important}
   }
+
+  /* ---------- mobile-first polish pass ----------
+     Separate phone/tablet sizing layered on top of the desktop design.
+     Nothing in this block applies above 900px, so the PC layout is
+     untouched; phones get their own compact, premium rhythm. */
+  a,button{-webkit-tap-highlight-color:transparent}
+  .btn,.nav-links a,.faq-q,.ccard,.nav-toggle{touch-action:manipulation}
+
+  /* Tablet portrait (701–900px): the hero stacks here — make the photo a
+     wide banner under the copy instead of a tall portrait that pushes
+     the CTAs a full screen down. */
+  @media (min-width:701px) and (max-width:900px){
+    .hero-visual{max-width:430px;width:100%;margin-inline:auto}
+    .hero-visual img{aspect-ratio:4/3.5;object-position:50% 30%}
+  }
+
+  @media (max-width:700px){
+    /* --- hero reflow: eyebrow, name, PHOTO, roles, lead, CTAs, facts.
+       display:contents lets the copy children join the flex order, so a
+       phone visitor sees the face in the first screen instead of after
+       three stacked buttons. Desktop grid is unaffected. --- */
+    .hero-grid{display:flex;flex-direction:column;gap:0;padding:26px 0 42px}
+    .hero-copy{display:contents}
+    .hero-eyebrow{order:1;align-self:flex-start}
+    .hero h1{order:2;font-size:clamp(2.55rem,11.5vw,3.15rem);margin:14px 0 0;line-height:1}
+    .hero-visual{order:3;width:100%;max-width:none;margin:18px 0 0}
+    .hero-visual .frame{border-radius:24px}
+    .hero-visual img{aspect-ratio:4/3.1;object-position:50% 30%}
+    .hero-visual::after{width:104px;height:104px;inset:auto auto -14px -10px}
+    .hero-roles{order:4;margin:18px 0 0;font-size:1.04rem;line-height:1.5}
+    .hero-lead{order:5;margin-top:10px;font-size:.97rem;line-height:1.66}
+    /* CTAs: primary full width, the other two share a thumb row */
+    .hero-ctas{order:6;margin-top:20px;gap:10px}
+    .hero-ctas .btn{min-height:52px}
+    .hero-ctas .btn-primary{flex:1 1 100%;justify-content:center}
+    .hero-ctas .btn-ghost,.hero-ctas .btn-wa{flex:1 1 calc(50% - 5px);justify-content:center;padding:12px 10px;font-size:.92rem}
+    /* facts: compact two-column grid instead of a tall ruled stack */
+    .hero-facts{order:7;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:24px;padding-top:18px}
+    .hero-facts div{padding:0;margin:0;border-right:0;border-left:0}
+    .hero-facts div:nth-child(3){grid-column:1/-1}
+    .hero-facts b{font-size:1.04rem}
+    .hero-facts small{display:block;font-size:.8rem;line-height:1.45;margin-top:2px}
+
+    /* --- tighter, balanced section rhythm on phones --- */
+    section{padding:52px 0}
+    .sec-head{margin-bottom:30px}
+    .sec-num{font-size:.82rem;margin-bottom:10px}
+    .sec-head h2{font-size:clamp(1.55rem,6.6vw,1.95rem);line-height:1.14}
+    .sec-head p{font-size:.97rem;line-height:1.65}
+    .about-grid{gap:22px}
+    .about-photo{border-radius:22px;margin-bottom:22px}
+    .about-grid .big{font-size:1.22rem;line-height:1.45}
+    .about-copy p{font-size:.97rem}
+    .svc{padding:22px 20px}
+    .svc .ic{width:48px;height:48px;border-radius:14px}
+    .svc h3{font-size:1.18rem}
+    .svc>p{font-size:.96rem}
+    .proj .pb{padding:18px}
+    .proj h3{font-size:1.18rem}
+    .step{padding:22px 20px}
+    .step .sn{font-size:1.7rem;margin-bottom:8px}
+    .expertise{padding:20px 16px 2px;border-radius:18px}
+    .expertise h3{font-size:1rem;margin-bottom:14px}
+    .bar-row{margin-bottom:15px}
+    .bar-head{font-size:.88rem}
+    .why-item{padding:15px}
+    .topics{gap:24px}
+    .topics .bio{padding:16px}
+    /* contact: full-width thumb buttons, snugger cards */
+    .contact-band{padding:34px 20px;border-radius:22px}
+    .contact-band h2{font-size:1.52rem;line-height:1.16}
+    .contact-band p{margin-bottom:24px;font-size:.97rem}
+    .contact-actions{gap:10px}
+    .contact-actions .btn{flex:1 1 100%;justify-content:center;min-height:52px}
+    .ccard{padding:15px 16px;gap:13px;border-radius:16px;min-height:52px}
+    .ccard .cic{width:46px;height:46px}
+    .ccard b{font-size:1.05rem}
+    /* FAQ: comfortable tap rows, readable answers */
+    .faq{margin-top:38px}
+    .faq-head h2{font-size:1.42rem}
+    .faq-q{padding:15px 16px;font-size:.96rem;min-height:52px}
+    .faq-a p{padding:0 16px 16px;font-size:.94rem;line-height:1.65}
+    /* marquee + footer sized for phones */
+    .marquee{padding:11px 0}
+    .mq-set{font-size:.86rem;gap:24px;padding-right:24px}
+    footer{padding:34px 0 40px}
+    .foot-in{flex-direction:column;align-items:flex-start;gap:6px}
+    .foot-links{gap:2px 10px}
+  }
+
+  /* Very small phones (<=380px): keep the name, buttons and facts inside
+     the screen with room to breathe */
+  @media (max-width:380px){
+    .hero h1{font-size:2.35rem}
+    .hero-visual img{aspect-ratio:4/3.4}
+    .hero-ctas .btn-ghost,.hero-ctas .btn-wa{font-size:.86rem;padding:11px 6px}
+    .hero-facts{gap:12px 14px}
+    .sec-head h2{font-size:1.48rem}
+    .ccard b{font-size:1rem}
+    .mobile-hire{left:10px;right:10px}
+  }
 </style>
 </head>
 <body>
@@ -900,7 +1001,7 @@
 
 <header class="hero active" id="top" data-view="home">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="hero-eyebrow rv in"><span class="pulse" aria-hidden="true"></span>Available for new projects</span>
       <h1 class="rv in rv-d1"><span class="lm"><span class="lm-in">Sabbir <span class="grad">Hossain</span></span></span></h1>
       <p class="hero-roles rv in rv-d2">Graphic Designer <span>×</span> Digital Marketer <span>×</span> AI Creator — <span class="role-rotator" id="roleRotator" aria-live="polite">Design that stops the scroll</span></p>
