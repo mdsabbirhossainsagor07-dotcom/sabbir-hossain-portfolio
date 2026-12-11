@@ -61,6 +61,15 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{overflow-x:hidden}
+  /* overflow-x:hidden turns html/body into a scroll container, which on
+     iOS browsers makes the sticky header scroll away and position:fixed
+     controls (the About song button) drag along with the text instead of
+     staying pinned. overflow-x:clip clips the same sideways overflow
+     WITHOUT creating a scroll container, so sticky and fixed elements
+     keep working. Browsers without clip support keep the hidden rule. */
+  @supports (overflow-x:clip){
+    html,body{overflow-x:clip}
+  }
   body{
     margin:0;
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -377,8 +386,13 @@
      OFF state: plain surface button, speaker with a slash.
      ON state: violet–pink gradient, speaker with sound waves + pulse. */
   .music-toggle{
-    display:none;position:fixed;right:18px;z-index:58;
+    display:none;position:fixed;right:18px;z-index:200;
     top:calc(84px + env(safe-area-inset-top,0px));
+    /* its own compositing layer, so mobile browsers keep the button
+       glued to the viewport while the page scrolls under it instead of
+       repainting it late, travelling with the text */
+    -webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);
+    will-change:transform;
     align-items:center;gap:9px;cursor:pointer;font:inherit;
     font-weight:800;font-size:.9rem;letter-spacing:.02em;
     color:var(--ink);background:var(--surface);
@@ -395,9 +409,9 @@
     .music-toggle{top:calc(70px + env(safe-area-inset-top,0px));right:14px}
   }
   body.on-about .music-toggle{display:inline-flex;animation:musicIn .45s cubic-bezier(.22,.9,.28,1) both}
-  @keyframes musicIn{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
-  .music-toggle:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-  .music-toggle:active{transform:scale(.96)}
+  @keyframes musicIn{from{opacity:0;transform:translate3d(0,-10px,0) scale(.94)}to{opacity:1;transform:translate3d(0,0,0)}}
+  .music-toggle:hover{transform:translate3d(0,-2px,0);box-shadow:var(--shadow)}
+  .music-toggle:active{transform:translate3d(0,0,0) scale(.96)}
   .music-toggle.playing{
     color:#fff;border-color:rgba(255,255,255,.35);
     background:linear-gradient(120deg,var(--violet),var(--pink));
