@@ -1,0 +1,18 @@
+name: Publish updated portfolio
+on: push
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename portfolio to index.html and remove this workflow
+        run: |
+          mv -f portfolio-latest.html index.html
+          rm -f .github/workflows/publish-portfolio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish updated portfolio"
+          git push
