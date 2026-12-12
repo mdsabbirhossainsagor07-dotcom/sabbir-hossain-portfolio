@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdsabbirhossainsagor07-dotcom.github.io/sabbir-hossain-portfolio/sitemap.xml
