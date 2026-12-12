@@ -1,0 +1,24 @@
+name: Publish portfolio
+on:
+  push:
+    paths:
+      - portfolio-latest.html
+      - .github/workflows/publish-portfolio.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename portfolio to index.html and remove workflow
+        run: |
+          test -f portfolio-latest.html
+          mv -f portfolio-latest.html index.html
+          rm -f .github/workflows/publish-portfolio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html portfolio-latest.html .github/workflows/publish-portfolio.yml
+          git commit -m "Publish SEO-updated portfolio as index.html"
+          git push
