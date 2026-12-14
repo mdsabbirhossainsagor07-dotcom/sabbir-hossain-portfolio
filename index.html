@@ -661,6 +661,42 @@
   }
   @media (prefers-reduced-motion: reduce){ .prof-row,.prof-row .prof-arrow{transition:none !important} }
 
+  /* Mama Ek Cup — tea adda card at the foot of About */
+  .cha-card{
+    margin-top:52px;position:relative;overflow:hidden;border-radius:26px;
+    padding:38px 40px;color:#fff7e8;
+    background:
+      radial-gradient(560px 300px at 92% -60px,rgba(245,158,11,.42),transparent 62%),
+      radial-gradient(640px 380px at -80px 130%,rgba(180,83,9,.5),transparent 60%),
+      linear-gradient(135deg,#2b1608,#451f0a 55%,#5b2a0e);
+    border:1px solid rgba(251,191,36,.38);
+    box-shadow:0 28px 60px rgba(69,31,10,.35);
+    display:flex;gap:28px;align-items:center;flex-wrap:wrap;
+  }
+  @media (max-width:820px){ .cha-card{margin-top:40px;padding:30px 24px} }
+  .cha-cup{position:relative;flex:none;width:92px;height:92px;border-radius:24px;display:grid;place-items:center;font-size:2.7rem;line-height:1;background:rgba(255,247,232,.09);border:1px solid rgba(251,191,36,.4)}
+  .cha-cup .steam{position:absolute;top:12px;left:50%;width:5px;height:22px;border-radius:999px;background:linear-gradient(rgba(255,247,232,0),rgba(255,247,232,.75));filter:blur(1.5px);animation:chaSteam 2.6s ease-in-out infinite}
+  .cha-cup .steam.s2{margin-left:-16px;animation-delay:.7s}
+  .cha-cup .steam.s3{margin-left:12px;animation-delay:1.3s}
+  @keyframes chaSteam{0%{transform:translateY(4px) scaleY(.7);opacity:0}45%{opacity:1}100%{transform:translateY(-7px) scaleY(1.15);opacity:0}}
+  @media (prefers-reduced-motion: reduce){ .cha-cup .steam{animation:none !important} }
+  .cha-body{flex:1;min-width:min(320px,100%)}
+  .cha-body h3{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px;color:#fff7e8}
+  html[lang="bn"] .cha-body h3{font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;letter-spacing:0;line-height:1.45}
+  .cha-body p{color:#f3ddba;max-width:38rem;font-size:1rem}
+  .cha-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .cha-chips span{font-size:.8rem;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:999px;background:rgba(255,247,232,.1);border:1px solid rgba(251,191,36,.35);color:#fde9c8}
+  .cha-btn{
+    flex:none;display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1rem;
+    padding:15px 28px;border-radius:999px;min-height:54px;color:#3a1c05;
+    background:linear-gradient(120deg,#fbbf24,#f59e0b);
+    box-shadow:0 14px 30px rgba(245,158,11,.4);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .cha-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(245,158,11,.48)}
+  .cha-btn:active{transform:scale(.97)}
+  @media (max-width:640px){ .cha-btn{width:100%;justify-content:center} .cha-cup{width:76px;height:76px;font-size:2.2rem} }
+
   /* services */
   .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   @media (max-width:820px){ .svc-grid{grid-template-columns:1fr} }
@@ -2318,6 +2354,21 @@
           <p class="interests-row"><b data-i18n="prof.intLabel">Interests:</b> <span data-i18n="prof.int">Artificial Intelligence, visualization &amp; animation, 3D modeling, game development.</span></p>
         </div>
       </div>
+      <div class="cha-card rv">
+        <div class="cha-cup" aria-hidden="true"><span class="steam s2"></span><span class="steam"></span><span class="steam s3"></span>☕</div>
+        <div class="cha-body">
+          <h3 data-i18n="cha.h">☕ Mama, Ek Cup! — tea adda, songs &amp; rain</h3>
+          <p data-i18n="cha.p">My little tea-stall corner on the internet. Order your cha just how you like it, mix rain and adda sounds under old Bangla songs, and take today's adda topic — come, sit a while.</p>
+          <div class="cha-chips">
+            <span data-i18n="cha.c1">Cha order</span>
+            <span data-i18n="cha.c2">Rain mode</span>
+            <span data-i18n="cha.c3">Sound mixer</span>
+            <span data-i18n="cha.c4">Mood radio</span>
+            <span data-i18n="cha.c5">Daily adda topic</span>
+          </div>
+        </div>
+        <a class="cha-btn" href="https://muse.ai/s/mama-ek-cup-dxq6xyuxl83qlxv/SJZHz4XhtuVIzJSmn0acT6iTLBOGZWBvU3b-X_PWleQ" target="_blank" rel="noopener"><span data-i18n="cha.btn">Enter tea adda</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -3363,6 +3414,10 @@
     "prof.sub": "Find me online — tap any profile to open it.",
     "prof.langLabel": "Languages", "prof.bn": "Bangla", "prof.native": "Native", "prof.en": "English", "prof.good": "Good",
     "prof.intLabel": "Interests:", "prof.int": "Artificial Intelligence, visualization &amp; animation, 3D modeling, game development.",
+    "cha.h": "☕ Mama, Ek Cup! — tea adda, songs &amp; rain",
+    "cha.p": "My little tea-stall corner on the internet. Order your cha just how you like it, mix rain and adda sounds under old Bangla songs, and take today's adda topic — come, sit a while.",
+    "cha.c1": "Cha order", "cha.c2": "Rain mode", "cha.c3": "Sound mixer", "cha.c4": "Mood radio", "cha.c5": "Daily adda topic",
+    "cha.btn": "Enter tea adda",
     "svc.num": "02 — Services",
     "svc.h2": "Graphic design & digital marketing services for brands in Bangladesh",
     "svc.sub": "Two core skills, one goal: visuals people notice, and marketing that turns viewers into customers and followers. Everything is made social-media-first, in Bangla or English, and you approve every piece before it goes live.",
@@ -3599,6 +3654,10 @@
     "prof.sub": "অনলাইনে আমাকে খুঁজুন — যেকোনো প্রোফাইলে ট্যাপ করলেই খুলবে।",
     "prof.langLabel": "ভাষা", "prof.bn": "বাংলা", "prof.native": "মাতৃভাষা", "prof.en": "ইংরেজি", "prof.good": "ভালো",
     "prof.intLabel": "আগ্রহ:", "prof.int": "কৃত্রিম বুদ্ধিমত্তা, ভিজ্যুয়ালাইজেশন ও অ্যানিমেশন, থ্রিডি মডেলিং, গেম ডেভেলপমেন্ট।",
+    "cha.h": "☕ মামা, এক কাপ! — চা আড্ডা, গান আর বৃষ্টি",
+    "cha.p": "ইন্টারনেটে আমার ছোট্ট চায়ের দোকানের কোণা। নিজের পছন্দমতো চা অর্ডার করো, পুরোনো বাংলা গানের নিচে বৃষ্টি আর আড্ডার শব্দ মেশাও, আর আজকের আড্ডার টপিক নিয়ে একটু বসো।",
+    "cha.c1": "চা অর্ডার", "cha.c2": "বৃষ্টি মোড", "cha.c3": "সাউন্ড মিক্সার", "cha.c4": "মুড রেডিও", "cha.c5": "দৈনিক আড্ডা টপিক",
+    "cha.btn": "চা আড্ডায় ঢুকো",
     "svc.num": "০২ — সেবাসমূহ",
     "svc.h2": "বাংলাদেশের ব্র্যান্ডের জন্য গ্রাফিক ডিজাইন ও ডিজিটাল মার্কেটিং সেবা",
     "svc.sub": "দুটি মূল দক্ষতা, একটাই লক্ষ্য: মানুষের নজর কাড়া ভিজ্যুয়াল, আর দর্শককে গ্রাহক ও ফলোয়ারে বদলে দেওয়া মার্কেটিং। সবকিছু সবার আগে সোশ্যাল মিডিয়ার জন্য তৈরি, বাংলায় বা ইংরেজিতে — আর প্রতিটি কাজ লাইভ হওয়ার আগে আপনি অনুমোদন দেন।",
